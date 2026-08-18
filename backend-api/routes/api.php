@@ -10,7 +10,7 @@ Route::get('/projects', [ProjectController::class, 'index']); // Pengunjung meli
 Route::get('/projects/{id}', [ProjectController::class, 'show']); // Pengunjung melihat detail proyek
 
 // --- JALUR RAHASIA ADMIN (Wajib bawa Token) ---
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'not.demo'])->group(function () {
     Route::post('/projects', [ProjectController::class, 'store']);    // Tambah proyek
     Route::put('/projects/{id}', [ProjectController::class, 'update']);     // Edit proyek
     Route::delete('/projects/{id}', [ProjectController::class, 'destroy']); // Hapus proyek

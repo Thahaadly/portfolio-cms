@@ -44,12 +44,7 @@ class ProjectController extends Controller
     // Fungsi untuk menambah proyek baru
     public function store(Request $request)
     {
-        $user = Auth::user();
-        if ($user && $user->email === 'demo@thaha.com') {
-            return response()->json([
-                'message' => 'Aksi ditolak: Anda menggunakan mode Demo (Read-Only). Anda tidak diizinkan mengubah data portofolio asli.'
-            ], 403);
-        }
+
 
         // 1. Validasi data yang dikirim (sesuaikan dengan kolom di tabel projects kamu)
         $request->validate([
@@ -77,12 +72,7 @@ class ProjectController extends Controller
     // Fungsi untuk Mengedit/Update Proyek
     public function update(Request $request, $id)
     {
-        $user = Auth::user();
-        if ($user && $user->email === 'demo@thaha.com') {
-            return response()->json([
-                'message' => 'Aksi ditolak: Anda menggunakan mode Demo (Read-Only). Anda tidak diizinkan mengubah data portofolio asli.'
-            ], 403);
-        }
+
 
         $project = Project::find($id); // Cari proyek berdasarkan ID
 
@@ -116,12 +106,7 @@ class ProjectController extends Controller
     // Fungsi untuk Menghapus Proyek
     public function destroy($id)
     {
-        $user = Auth::user();
-        if ($user && $user->email === 'demo@thaha.com') {
-            return response()->json([
-                'message' => 'Aksi ditolak: Anda menggunakan mode Demo (Read-Only). Anda tidak diizinkan mengubah data portofolio asli.'
-            ], 403);
-        }
+
 
         $project = Project::find($id);
 

@@ -1,20 +1,25 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Home from './pages/home';
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import ProjectDetail from './pages/ProjectDetail';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Toaster } from "sonner";
+import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
+
+import PageTransition from "./components/PageTransition";
+import CustomCursor from "./components/CustomCursor";
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/projects/:id" element={<ProjectDetail />} />
-        <Route path="/Home" element={<Home />} />
-      </Routes>
-    </Router>
+    <>
+      <CustomCursor />
+      <Toaster position="bottom-right" richColors />
+      <Router>
+        <PageTransition>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </PageTransition>
+      </Router>
+    </>
   );
 }
 
